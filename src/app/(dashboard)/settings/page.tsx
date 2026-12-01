@@ -97,7 +97,7 @@ export default function SettingsPage() {
     <div className="max-w-[1280px] mx-auto space-y-6">
       <PageHeader
         title="Paramètres"
-        description="Configurez votre instance BDGS Client Radar"
+        description="Configurez votre instance Client Radar"
       />
 
       <div className="grid gap-6 lg:grid-cols-4">
@@ -386,7 +386,7 @@ export default function SettingsPage() {
                 </p>
                 <ul className="mt-2 space-y-2 text-sm text-foreground-muted">
                   <li><strong>Score de pertinence :</strong> Pertinence d&apos;un article par rapport aux sociétés et secteurs suivis.</li>
-                  <li><strong>Score d&apos;opportunité BDGS :</strong> Besoin de financement (0–30), Probabilité de transaction (0–25), Taille du deal (0–20), Pertinence pratique (0–15), Actionnabilité (0–10).</li>
+                  <li><strong>Score d&apos;opportunité :</strong> Besoin de financement (0–30), Probabilité de transaction (0–25), Taille du deal (0–20), Pertinence pratique (0–15), Actionnabilité (0–10).</li>
                 </ul>
                 <p className="mt-2 text-xs text-foreground-muted italic">
                   Les scores sont indicatifs. Ils ne doivent pas être considérés comme des certitudes.
@@ -426,7 +426,7 @@ export default function SettingsPage() {
               <div className="rounded-lg border border-border p-5">
                 <h3 className="text-sm font-semibold mb-2">Sources de données</h3>
                 <p className="text-sm text-foreground-muted">
-                  BDGS Client Radar surveille uniquement des informations publiquement accessibles.
+                  Client Radar surveille uniquement des informations publiquement accessibles.
                   Aucune information confidentielle, privilégiée ou non publique n&apos;est utilisée.
                   Toutes les sources sont traçables vers leurs articles d&apos;origine.
                 </p>
@@ -443,7 +443,7 @@ export default function SettingsPage() {
                 <ul className="text-sm text-foreground-muted space-y-1">
                   <li>• L&apos;IA ne doit jamais inventer de faits, montants ou transactions</li>
                   <li>• L&apos;IA ne doit jamais inventer ou supposer l&apos;implication de conseillers</li>
-                  <li>• L&apos;IA ne doit jamais déduire que BDGS est impliqué dans un deal</li>
+                  <li>• L&apos;IA ne doit jamais déduire que le cabinet est impliqué dans un deal</li>
                   <li>• L&apos;IA ne doit pas confondre opportunités potentielles et transactions confirmées</li>
                   <li>• Chaque assertion doit être traçable à l&apos;article source</li>
                   <li>• Les informations manquantes doivent utiliser « null » ou « non communiqué »</li>

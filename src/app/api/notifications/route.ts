@@ -117,7 +117,7 @@ export async function GET() {
       count: notifications.length,
     });
   } catch (err) {
-    console.error("[BDGS] Notifications error:", err);
+    console.error("[Radar] Notifications error:", err);
     return NextResponse.json({ notifications: [], count: 0 });
   }
 }

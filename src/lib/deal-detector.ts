@@ -7,7 +7,7 @@
  * Design constraints (from project rules):
  *  - NEVER invent deal amounts — only extract explicitly stated figures.
  *  - NEVER invent advisors.
- *  - NEVER infer that BDGS is involved.
+ *  - NEVER infer that the firm is involved.
  *  - NEVER confuse potential opportunities with confirmed transactions.
  *  - Every factual assertion must be traceable to the source article.
  *  - Use null or 'not disclosed' when information is unavailable.

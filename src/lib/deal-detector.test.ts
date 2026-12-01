@@ -8,7 +8,7 @@
 
 import { detectDeals } from "./deal-detector";
 
-// Mock companies (subset of real BDGS radar companies)
+// Mock companies (subset of real radar companies)
 const COMPANIES = [
   { id: "c1", name: "TotalEnergies" },
   { id: "c2", name: "Carrefour" },

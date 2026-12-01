@@ -168,7 +168,7 @@ export async function POST(request: Request) {
     }).select("id").single();
 
     if (insertError) {
-      console.error("[BDGS] Insert briefing error:", insertError);
+      console.error("[Radar] Insert briefing error:", insertError);
       return NextResponse.json(
         { error: `Erreur lors de la création du briefing: ${insertError.message}` },
         { status: 500 },
@@ -184,7 +184,7 @@ export async function POST(request: Request) {
       highlightCount: highlights.length,
     });
   } catch (err) {
-    console.error("[BDGS] Generate briefing error:", err);
+    console.error("[Radar] Generate briefing error:", err);
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Erreur inconnue" },
       { status: 500 },

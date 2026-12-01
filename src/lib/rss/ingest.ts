@@ -131,7 +131,7 @@ function makeExternalId(url: string): string {
 const parser = new Parser({
   timeout: 10_000,
   headers: {
-    "User-Agent": "BDGS-ClientRadar/1.0 (news aggregator)",
+    "User-Agent": "ClientRadar/1.0 (news aggregator)",
   },
 });
 
@@ -208,7 +208,7 @@ async function ingestOneFeed(feed: FeedConfig): Promise<IngestedArticle[]> {
     return items;
   } catch (err) {
     console.warn(
-      `[BDGS] Failed to fetch feed "${feed.name}" (${feed.url}):`,
+      `[Radar] Failed to fetch feed "${feed.name}" (${feed.url}):`,
       err instanceof Error ? err.message : err,
     );
     return [];

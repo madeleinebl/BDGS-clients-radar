@@ -63,7 +63,7 @@ export async function POST() {
         .upsert(chunk, { onConflict: "external_id", ignoreDuplicates: true });
 
       if (error) {
-        console.warn(`[BDGS] Upsert chunk error: ${error.message}`);
+        console.warn(`[Radar] Upsert chunk error: ${error.message}`);
         skipped += chunk.length;
       } else {
         inserted += count ?? chunk.length;
@@ -89,15 +89,15 @@ export async function POST() {
         }));
 
         const detectedDeals = detectDeals(articleInputs, companies);
-        console.log(`[BDGS] Deal detection: ${detectedDeals.length} deals detected from ${articles.length} articles`);
+        console.log(`[Radar] Deal detection: ${detectedDeals.length} deals detected from ${articles.length} articles`);
 
         if (detectedDeals.length > 0) {
           dealResult = await insertDetectedDeals(db, detectedDeals);
-          console.log(`[BDGS] Deal insertion: ${dealResult.inserted} new, ${dealResult.updated} updated, ${dealResult.skipped} skipped`);
+          console.log(`[Radar] Deal insertion: ${dealResult.inserted} new, ${dealResult.updated} updated, ${dealResult.skipped} skipped`);
         }
       }
     } catch (dealErr) {
-      console.error("[BDGS] Deal detection error:", dealErr);
+      console.error("[Radar] Deal detection error:", dealErr);
       // Don't fail the whole ingest — article ingestion already succeeded
     }
 
@@ -113,11 +113,11 @@ export async function POST() {
         const briefingData = await briefingRes.json();
         if (briefingData.status === "ok") {
           briefingTitle = briefingData.title;
-          console.log(`[BDGS] Briefing generated: ${briefingTitle}`);
+          console.log(`[Radar] Briefing generated: ${briefingTitle}`);
         }
       }
     } catch (briefingErr) {
-      console.error("[BDGS] Briefing generation error:", briefingErr);
+      console.error("[Radar] Briefing generation error:", briefingErr);
     }
 
     return NextResponse.json({
@@ -133,7 +133,7 @@ export async function POST() {
       briefing: briefingTitle,
     });
   } catch (err) {
-    console.error("[BDGS] Ingestion error:", err);
+    console.error("[Radar] Ingestion error:", err);
     return NextResponse.json(
       { status: "error", message: err instanceof Error ? err.message : "Unknown error" },
       { status: 500 },

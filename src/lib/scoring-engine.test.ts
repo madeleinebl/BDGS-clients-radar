@@ -1,5 +1,5 @@
 /**
- * BDGS Client Radar — Scoring Engine Test Suite
+ * Client Radar — Scoring Engine Test Suite
  * ===============================================
  * 20+ varied examples testing that the scoring engine:
  * 1. Does NOT simply assign high scores to articles with financial keywords
@@ -418,7 +418,7 @@ const testCases: TestCase[] = [
     expectedNewsRelevance: { min: 60, max: 95 },
     expectedOpportunity: { min: 55, max: 85 },
     keyAssertion:
-      "Restructuring with covenant discussions: high on both — restructuring advisory is core BDGS territory",
+      "Restructuring with covenant discussions: high on both — restructuring advisory is core territory",
   },
 
   // ── 19. Industry report / sector analysis ──
@@ -517,7 +517,7 @@ const testCases: TestCase[] = [
     expectedNewsRelevance: { min: 85, max: 100, priority: "HIGH" },
     expectedOpportunity: { min: 85, max: 100, priority: "HIGH" },
     keyAssertion:
-      "LBO with full financing details: maximum scores on both — this is the textbook BDGS mandate",
+      "LBO with full financing details: maximum scores on both — this is the textbook mandate",
   },
 
   // ── 24. Old news about significant event ──
@@ -546,7 +546,7 @@ const testCases: TestCase[] = [
 
 function main() {
   console.log("═══════════════════════════════════════════════════════════════");
-  console.log("  BDGS Client Radar — Scoring Engine Test Suite");
+  console.log("  Client Radar — Scoring Engine Test Suite");
   console.log(`  Methodology version: ${SCORING_METHODOLOGY.version}`);
   console.log(`  Test cases: ${testCases.length}`);
   console.log("═══════════════════════════════════════════════════════════════");

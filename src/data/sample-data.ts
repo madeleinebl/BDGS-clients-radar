@@ -1,9 +1,9 @@
 /**
- * BDGS Client Radar — Sample Data
+ * Client Radar — Sample Data
  * ================================
  * THIS IS TEST DATA. All companies, deals, and news items below are fictitious
  * or use publicly known information for demonstration purposes only.
- * None of this data represents actual BDGS clients or confidential information.
+ * None of this data represents actual clients or confidential information.
  */
 
 // ─── Types ───────────────────────────────────────────────────────────────────

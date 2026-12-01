@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BDGS Client Radar",
+  title: "Client Radar",
   description:
     "Financial intelligence platform for monitoring corporate clients, tracking deal activity, and identifying financing opportunities.",
 };

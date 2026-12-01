@@ -15,7 +15,7 @@ function isSupabaseReady(): boolean {
   const key = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
   const ready = Boolean(url && key);
   if (!ready) {
-    console.warn("[BDGS] Supabase server not configured — URL:", url ? "set" : "MISSING", "Service Key:", key ? "set" : "MISSING");
+    console.warn("[Radar] Supabase server not configured — URL:", url ? "set" : "MISSING", "Service Key:", key ? "set" : "MISSING");
   }
   return ready;
 }
@@ -175,7 +175,7 @@ export async function fetchCompanies(): Promise<Company[]> {
     .order("name");
 
   if (error) {
-    console.error("[BDGS] fetchCompanies error:", error.message);
+    console.error("[Radar] fetchCompanies error:", error.message);
     return sampleCompanies;
   }
 
@@ -211,7 +211,7 @@ export async function fetchNewsArticles(): Promise<NewsArticle[]> {
     .order("published_at", { ascending: false });
 
   if (error) {
-    console.error("[BDGS] fetchNewsArticles error:", error.message);
+    console.error("[Radar] fetchNewsArticles error:", error.message);
     return sampleNews;
   }
 
@@ -232,7 +232,7 @@ export async function fetchNewsByCompany(companyId: string): Promise<NewsArticle
     .eq("company_id", companyId);
 
   if (error) {
-    console.error("[BDGS] fetchNewsByCompany error:", error.message);
+    console.error("[Radar] fetchNewsByCompany error:", error.message);
     return sampleGetNewsByCompany(companyId);
   }
 
@@ -252,7 +252,7 @@ export async function fetchDeals(): Promise<Deal[]> {
     .order("announcement_date", { ascending: false });
 
   if (error) {
-    console.error("[BDGS] fetchDeals error:", error.message);
+    console.error("[Radar] fetchDeals error:", error.message);
     return sampleDeals;
   }
 
@@ -281,7 +281,7 @@ export async function fetchOpportunities(): Promise<Opportunity[]> {
     .order("detected_at", { ascending: false });
 
   if (error) {
-    console.error("[BDGS] fetchOpportunities error:", error.message);
+    console.error("[Radar] fetchOpportunities error:", error.message);
     return sampleOpportunities;
   }
 
@@ -312,7 +312,7 @@ export async function fetchBriefings(): Promise<Briefing[]> {
     .order("generated_at", { ascending: false });
 
   if (error) {
-    console.error("[BDGS] fetchBriefings error:", error.message);
+    console.error("[Radar] fetchBriefings error:", error.message);
     return [];
   }
 
@@ -482,7 +482,7 @@ export async function fetchWatchlistItems(): Promise<WatchlistItem[]> {
     .order("added_at", { ascending: false });
 
   if (error) {
-    console.error("[BDGS] fetchWatchlistItems error:", error.message);
+    console.error("[Radar] fetchWatchlistItems error:", error.message);
     return sampleWatchlist;
   }
 

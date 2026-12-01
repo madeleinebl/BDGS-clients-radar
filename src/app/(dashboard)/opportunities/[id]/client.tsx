@@ -59,7 +59,7 @@ export function OpportunityDetailClient({ opp, companyName, sourceArticle }: Pro
             <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground-muted mb-2">AI Hypothesis</h3>
             <p className="text-sm">{opp.hypothesis}</p>
             <p className="mt-3 text-xs text-foreground-muted italic">
-              This is an AI-generated hypothesis based on public news analysis. It does not represent confirmed information or BDGS involvement.
+              This is an AI-generated hypothesis based on public news analysis. It does not represent confirmed information or any firm's involvement.
             </p>
           </div>
 

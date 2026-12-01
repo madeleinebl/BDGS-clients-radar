@@ -20,7 +20,7 @@ export function isSupabaseConfigured(): boolean {
   const key = getAnonKey();
   const configured = Boolean(url && key);
   if (!configured) {
-    console.warn("[BDGS] Supabase NOT configured — using sample data. URL:", url ? "set" : "MISSING", "Key:", key ? "set" : "MISSING");
+    console.warn("[Radar] Supabase NOT configured — using sample data. URL:", url ? "set" : "MISSING", "Key:", key ? "set" : "MISSING");
   }
   return configured;
 }
@@ -34,7 +34,7 @@ export function getSupabase(): SupabaseClient<Database> {
     const key = getAnonKey();
     if (!url || !key) {
       throw new Error(
-        "[BDGS] Cannot create Supabase client — env vars missing.",
+        "[Radar] Cannot create Supabase client — env vars missing.",
       );
     }
     _client = createClient<Database>(url, key);

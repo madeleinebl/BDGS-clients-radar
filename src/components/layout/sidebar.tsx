@@ -50,9 +50,9 @@ export function Sidebar() {
       <div className="flex h-14 items-center border-b border-border px-4">
         {!collapsed && (
           <Link href="/" className="flex items-center gap-2">
-            <span className="text-lg font-bold text-primary">BDGS</span>
+            <span className="text-lg font-bold text-primary">Client</span>
             <span className="text-xs font-medium text-foreground-muted">
-              Client Radar
+              Radar
             </span>
           </Link>
         )}

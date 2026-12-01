@@ -1,5 +1,5 @@
 /**
- * BDGS Client Radar — Transparent Scoring Engine
+ * Client Radar — Transparent Scoring Engine
  * ================================================
  * Two independent scores, each with visible sub-factor breakdowns.
  *
@@ -22,7 +22,7 @@ export const SCORING_METHODOLOGY = {
   version: "1.0.0",
   lastUpdated: "2026-11-20",
   description:
-    "Rule-based scoring with weighted sub-factors. News Relevance evaluates materiality and strategic importance to the company. BDGS Finance Opportunity evaluates potential for structured finance / leveraged lending work.",
+    "Rule-based scoring with weighted sub-factors. News Relevance evaluates materiality and strategic importance to the company. Finance Opportunity evaluates potential for structured finance / leveraged lending work.",
 } as const;
 
 // ─── Types ──────────────────────────────────────────────────────────────────
@@ -412,14 +412,14 @@ export function scoreNewsRelevance(input: ArticleInput): ScoreResult {
   };
 }
 
-// ─── Score 2: BDGS Finance Opportunity Score (0–100) ────────────────────────
+// ─── Score 2: Finance Opportunity Score (0–100) ────────────────────────
 //
 // Measures how potentially relevant the event is to a finance law practice.
 // Five weighted sub-components:
 //   - Financing need (0–30)
 //   - Transaction likelihood (0–25)
 //   - Potential deal size (0–20)
-//   - Relevance to BDGS Finance expertise (0–15)
+//   - Relevance to firm expertise (0–15)
 //   - Actionability / timing (0–10)
 
 function scoreFinancingNeed(input: ArticleInput): ScoreFactor {
@@ -594,11 +594,11 @@ function scorePotentialDealSize(input: ArticleInput): ScoreFactor {
   };
 }
 
-function scoreBDGSExpertiseRelevance(input: ArticleInput): ScoreFactor {
+function scoreFirmExpertiseRelevance(input: ArticleInput): ScoreFactor {
   let points = 0;
   const reasons: string[] = [];
 
-  // BDGS Finance practice areas: structured finance, leveraged lending,
+  // core practice areas: structured finance, leveraged lending,
   // LBO documentation, project finance, security interests, cross-border
   const corePractice = [
     "M&A",
@@ -612,12 +612,12 @@ function scoreBDGSExpertiseRelevance(input: ArticleInput): ScoreFactor {
   if (corePractice.includes(input.category)) {
     points += 10;
     reasons.push(
-      `${input.category} is a core BDGS Finance practice area (structured finance, leveraged lending, project finance)`
+      `${input.category} is a core core practice area (structured finance, leveraged lending, project finance)`
     );
   } else if (adjacentPractice.includes(input.category)) {
     points += 5;
     reasons.push(
-      `${input.category} is adjacent to BDGS Finance practice but may involve financing elements`
+      `${input.category} is adjacent to the practice but may involve financing elements`
     );
   } else if (input.category === "Regulatory") {
     // Regulatory matters can be relevant if they affect financing
@@ -651,14 +651,14 @@ function scoreBDGSExpertiseRelevance(input: ArticleInput): ScoreFactor {
     );
   } else {
     points += 1;
-    reasons.push(`${input.category} has limited relevance to BDGS Finance practice`);
+    reasons.push(`${input.category} has limited relevance to the finance practice`);
   }
 
-  // Cross-border transactions are a BDGS strength
+  // Cross-border transactions are a key strength
   if (input.companiesInvolved > 1) {
     points += 3;
     reasons.push(
-      "Multi-party / cross-border element — relevant to BDGS cross-border transaction expertise"
+      "Multi-party / cross-border element — relevant to cross-border transaction expertise"
     );
   }
 
@@ -671,7 +671,7 @@ function scoreBDGSExpertiseRelevance(input: ArticleInput): ScoreFactor {
   }
 
   return {
-    name: "Relevance to BDGS Finance expertise",
+    name: "Relevance to firm expertise",
     maxPoints: 15,
     points: Math.min(points, 15),
     reasoning: reasons.join(". ") + ".",
@@ -734,7 +734,7 @@ export function scoreFinanceOpportunity(input: ArticleInput): ScoreResult {
     scoreFinancingNeed(input),
     scoreTransactionLikelihood(input),
     scorePotentialDealSize(input),
-    scoreBDGSExpertiseRelevance(input),
+    scoreFirmExpertiseRelevance(input),
     scoreActionabilityTiming(input),
   ];
 
@@ -745,7 +745,7 @@ export function scoreFinanceOpportunity(input: ArticleInput): ScoreResult {
     factors,
     priority: getPriorityFromScore(total),
     disclaimer:
-      "This score estimates potential relevance to BDGS Finance practice. It does NOT mean BDGS is involved in this transaction, nor that the opportunity has been verified. Every hypothesis must be validated against the source article before any action.",
+      "This score estimates potential relevance to the finance practice. It does NOT mean the firm is involved in this transaction, nor that the opportunity has been verified. Every hypothesis must be validated against the source article before any action.",
     methodologyVersion: SCORING_METHODOLOGY.version,
   };
 }

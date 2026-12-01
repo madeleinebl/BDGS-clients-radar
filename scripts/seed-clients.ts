@@ -1,7 +1,7 @@
 /**
- * BDGS Client Radar — Seed real client list
+ * Client Radar — Seed client list
  * ==========================================
- * Loads ~120 publicly known BDGS-monitored entities into Supabase.
+ * Loads ~120 publicly known monitored entities into Supabase.
  *
  * Usage:
  *   SUPABASE_URL=https://xxx.supabase.co SUPABASE_SERVICE_ROLE_KEY=xxx npx tsx scripts/seed-clients.ts
