@@ -18,6 +18,8 @@ import { ingestAllFeeds } from "@/lib/rss/ingest";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { detectDeals, type ArticleInput } from "@/lib/deal-detector";
 import { insertDetectedDeals } from "@/lib/deal-inserter";
+import { detectOpportunities, type ArticleContext } from "@/lib/opportunity-detector";
+import { insertDetectedOpportunities } from "@/lib/opportunity-inserter";
 import type { Database } from "@/lib/supabase/types";
 
 export async function POST() {
@@ -72,6 +74,7 @@ export async function POST() {
 
     // ── Phase 2: Detect deals from newly ingested articles ──────────────
     let dealResult = { inserted: 0, skipped: 0, updated: 0, details: [] as string[] };
+    let detectedDeals: ReturnType<typeof detectDeals> = [];
 
     try {
       // Fetch monitored companies
@@ -88,7 +91,7 @@ export async function POST() {
           publishedAt: a.publishedAt,
         }));
 
-        const detectedDeals = detectDeals(articleInputs, companies);
+        detectedDeals = detectDeals(articleInputs, companies);
         console.log(`[Radar] Deal detection: ${detectedDeals.length} deals detected from ${articles.length} articles`);
 
         if (detectedDeals.length > 0) {
@@ -99,6 +102,61 @@ export async function POST() {
     } catch (dealErr) {
       console.error("[Radar] Deal detection error:", dealErr);
       // Don't fail the whole ingest — article ingestion already succeeded
+    }
+
+    // ── Phase 2.5: Detect opportunities from deals ────────────────────────
+    let oppResult = { inserted: 0, skipped: 0, updated: 0, details: [] as string[] };
+
+    try {
+      if (detectedDeals.length > 0) {
+        // Build article context map (sourceUrl → article context)
+        const articleContextMap = new Map<string, ArticleContext>();
+        for (const a of articles) {
+          articleContextMap.set(a.sourceUrl, {
+            id: a.externalId || "",
+            headline: a.headline,
+            source: a.source,
+            sourceUrl: a.sourceUrl,
+            category: a.category,
+            summary: a.summary || "",
+          });
+        }
+
+        // Build deal ID map: fetch recently inserted deals to get their DB IDs
+        const dealIdMap = new Map<string, string>();
+        try {
+          const thirtyDaysAgo = new Date();
+          thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+          const { data: recentDeals } = await db
+            .from("deals")
+            .select("id, company_id, deal_type, announcement_date")
+            .gte("announcement_date", thirtyDaysAgo.toISOString().slice(0, 10));
+
+          for (const d of (recentDeals ?? []) as Array<{ id: string; company_id: string; deal_type: string; announcement_date: string }>) {
+            const fingerprint = `${d.company_id}:${d.deal_type}:${d.announcement_date.slice(0, 7)}`;
+            dealIdMap.set(fingerprint, d.id);
+          }
+        } catch {
+          // Non-critical — opportunities will just have null source_deal_id
+        }
+
+        // Run opportunity detection pipeline
+        const { opportunities, skippedReasons } = detectOpportunities(
+          detectedDeals,
+          articleContextMap,
+          dealIdMap,
+        );
+
+        console.log(`[Radar] Opportunity detection: ${opportunities.length} opportunities from ${detectedDeals.length} deals (${skippedReasons.length} skipped)`);
+
+        if (opportunities.length > 0) {
+          oppResult = await insertDetectedOpportunities(db, opportunities);
+          console.log(`[Radar] Opportunity insertion: ${oppResult.inserted} new, ${oppResult.updated} updated, ${oppResult.skipped} skipped`);
+        }
+      }
+    } catch (oppErr) {
+      console.error("[Radar] Opportunity detection error:", oppErr);
+      // Don't fail the whole ingest — deals and articles already succeeded
     }
 
     // ── Phase 3: Auto-generate daily briefing ───────────────────────────
@@ -130,6 +188,11 @@ export async function POST() {
       deals_updated: dealResult.updated,
       deals_skipped: dealResult.skipped,
       deal_details: dealResult.details,
+      opportunities_detected: oppResult.inserted + oppResult.updated + oppResult.skipped,
+      opportunities_inserted: oppResult.inserted,
+      opportunities_updated: oppResult.updated,
+      opportunities_skipped: oppResult.skipped,
+      opportunity_details: oppResult.details,
       briefing: briefingTitle,
     });
   } catch (err) {

@@ -93,26 +93,37 @@ export interface Opportunity {
   headline: string;
   companyId: string;
   sourceArticleId: string;
-  signalType:
-    | "acquisition_target"
-    | "refinancing_due"
-    | "debt_maturity"
-    | "capex_announced"
-    | "restructuring"
-    | "ipo_preparation"
-    | "joint_venture"
-    | "regulatory_change"
-    | "management_change"
-    | "asset_disposal"
-    | "credit_rating_change";
+  signalType: string;
   confidence: "high" | "medium" | "low";
-  status: "new" | "under_review" | "qualified" | "dismissed";
+  status: "new" | "under_review" | "qualified" | "pursuing" | "won" | "lost" | "dismissed";
   detectedAt: string;
   hypothesis: string;
   relevanceScore: number;
   opportunityScore: number;
   practiceAreas: string[];
   watchlisted: boolean;
+  // Extended Opportunity Radar fields
+  eventDescription?: string | null;
+  transactionAmount?: number | null;
+  transactionCurrency?: string;
+  legalNeeds?: string[];
+  bdgsPractice?: string | null;
+  clientStatus?: "existing_client" | "prospect" | "former_client" | "unknown";
+  existingAdvisers?: string[];
+  competitors?: string[];
+  sourceUrl?: string | null;
+  sourceName?: string | null;
+  commercialAnalysis?: string | null;
+  recommendedAction?: string | null;
+  suggestedPartner?: string | null;
+  priorityLevel?: "A" | "B" | "C" | "D";
+  priorityScore?: number;
+  scoreFactors?: Record<string, unknown>;
+  scoreOverride?: number | null;
+  scoreOverrideReason?: string | null;
+  confidenceDetails?: Record<string, unknown>;
+  sourceDealId?: string | null;
+  scoringVersion?: string;
 }
 
 export interface Briefing {
