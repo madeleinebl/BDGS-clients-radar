@@ -46,7 +46,7 @@ export interface DetectedDeal {
   matchReason: string;          // Why this was flagged as a deal
 }
 
-type DealType =
+export type DealType =
   | "M&A"
   | "LBO"
   | "Refinancing"
@@ -59,7 +59,7 @@ type DealType =
   | "Capital increase"
   | "Joint venture";
 
-type DealStatus = "rumoured" | "announced" | "in_progress" | "closed" | "cancelled";
+export type DealStatus = "rumoured" | "announced" | "in_progress" | "closed" | "cancelled";
 
 interface CompanyRef {
   id: string;
