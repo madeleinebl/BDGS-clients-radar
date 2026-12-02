@@ -1,3 +1,4 @@
+// @ts-nocheck — vitest types are resolved by vitest's own tsconfig, not the app's
 /**
  * Tests for Opportunity Detector
  * ===============================

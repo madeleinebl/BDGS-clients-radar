@@ -44,7 +44,7 @@ export async function POST() {
 
     for (const col of columns) {
       const defaultClause = col.default ? ` DEFAULT ${col.default}` : "";
-      const { error } = await supabase.rpc("exec_sql", {
+      const { error } = await (supabase as any).rpc("exec_sql", {
         sql: `ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS ${col.name} ${col.type}${defaultClause};`,
       });
       if (error) {
@@ -61,7 +61,7 @@ export async function POST() {
       ALTER TABLE opportunities ADD CONSTRAINT opportunities_status_check
         CHECK (status IN ('new', 'under_review', 'qualified', 'pursuing', 'won', 'lost', 'dismissed'));
     `;
-    const { error: constraintError } = await supabase.rpc("exec_sql", { sql: constraintSql });
+    const { error: constraintError } = await (supabase as any).rpc("exec_sql", { sql: constraintSql });
     results.push(`status_constraint: ${constraintError ? constraintError.message : "OK"}`);
 
     return NextResponse.json({
