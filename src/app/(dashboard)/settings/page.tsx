@@ -398,8 +398,14 @@ export default function SettingsPage() {
 
           {activeSection === "notifications" && (
             <div className="rounded-lg border border-border p-5">
-              <h3 className="text-sm font-semibold mb-4">Préférences de notification</h3>
-              <div className="space-y-4">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-sm font-semibold">Préférences de notification</h3>
+                <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent">Prochainement</span>
+              </div>
+              <p className="text-xs text-foreground-muted mb-4">
+                Les notifications par email et les alertes en temps réel seront disponibles dans une prochaine version.
+              </p>
+              <div className="space-y-4 opacity-50 pointer-events-none">
                 {[
                   { label: "Actualités haute pertinence", desc: "Articles avec un score de pertinence ≥ 75" },
                   { label: "Nouvelles opportunités détectées", desc: "Signaux de financement détectés automatiquement" },
@@ -412,9 +418,9 @@ export default function SettingsPage() {
                       <p className="text-sm font-medium">{item.label}</p>
                       <p className="text-xs text-foreground-muted">{item.desc}</p>
                     </div>
-                    <button className="relative h-6 w-11 rounded-full bg-primary transition-colors">
-                      <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white translate-x-5 transition-transform" />
-                    </button>
+                    <div className="relative h-6 w-11 rounded-full bg-border">
+                      <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm" />
+                    </div>
                   </div>
                 ))}
               </div>
@@ -453,8 +459,9 @@ export default function SettingsPage() {
           )}
 
           {activeSection === "general" && (
-            <div className="flex justify-end">
-              <button className="flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 transition-colors">
+            <div className="flex items-center justify-end gap-3">
+              <span className="text-xs text-foreground-muted italic">Prochainement — les préférences seront enregistrées côté serveur</span>
+              <button disabled className="flex items-center gap-1.5 rounded-md bg-primary/50 px-4 py-2 text-sm font-medium text-white cursor-not-allowed">
                 <Save className="h-4 w-4" /> Enregistrer
               </button>
             </div>

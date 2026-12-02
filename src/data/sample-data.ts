@@ -23,6 +23,7 @@ export interface Company {
   watchlisted: boolean;
   monitoringStatus: "active" | "paused" | "archived";
   priority: "high" | "medium" | "low";
+  notes?: string | null;
 }
 
 export interface NewsArticle {

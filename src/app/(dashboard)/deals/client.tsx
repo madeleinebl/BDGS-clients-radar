@@ -6,7 +6,7 @@ import { Handshake } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { FilterBar } from "@/components/shared/filter-bar";
 import { StatusBadge } from "@/components/shared/status-badge";
-import type { Deal, Company } from "@/data/sample-data";
+import type { Deal, Company } from "@/lib/supabase/queries";
 import { formatDate, formatCurrency } from "@/lib/utils";
 
 const dealTypeOptions = [

@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { FileText, Calendar, Loader2, Plus, Check, AlertCircle } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
-import type { Briefing } from "@/data/sample-data";
+import type { Briefing } from "@/lib/supabase/queries";
 import { formatDate } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 

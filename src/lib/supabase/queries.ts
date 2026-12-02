@@ -72,6 +72,7 @@ function mapCompany(row: Record<string, unknown>): Company {
     watchlisted: row.watchlisted as boolean,
     monitoringStatus: row.monitoring_status as Company["monitoringStatus"],
     priority: row.priority as Company["priority"],
+    notes: row.notes as string | null | undefined,
   };
 }
 

@@ -6,7 +6,7 @@ import { Plus, Upload, Download, Star } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { FilterBar } from "@/components/shared/filter-bar";
 import { StatusBadge } from "@/components/shared/status-badge";
-import type { Company } from "@/data/sample-data";
+import type { Company } from "@/lib/supabase/queries";
 import { formatDate } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 

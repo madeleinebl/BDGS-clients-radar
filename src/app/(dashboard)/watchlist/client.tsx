@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Star, Trash2, Eye } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
-import type { WatchlistItem, Company } from "@/data/sample-data";
+import type { WatchlistItem, Company } from "@/lib/supabase/queries";
 import { formatDate } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 

@@ -6,7 +6,7 @@ import { ExternalLink, Star, ChevronDown, ChevronUp } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { FilterBar } from "@/components/shared/filter-bar";
 import { ScoreBadgePair, ScoreBreakdown } from "@/components/shared/score-breakdown";
-import type { NewsArticle, Company } from "@/data/sample-data";
+import type { NewsArticle, Company } from "@/lib/supabase/queries";
 import { formatDate } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import {
@@ -239,18 +239,29 @@ export function NewsFeedClient({ newsArticles, companies }: { newsArticles: News
                 <ScoreBreakdown
                   scoring={article.scoring}
                   articleId={article.id}
-                  onOverride={(id, scoreType, score, reason) => {
-                    // TODO: persist override when Supabase is connected
-                    console.log("Override:", { id, scoreType, score, reason });
+                  onOverride={async (id, scoreType, score, reason) => {
+                    try {
+                      const res = await fetch("/api/scores", {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ articleId: id, action: "override", scoreType, newScore: score, reason }),
+                      });
+                      if (!res.ok) console.error("Override failed:", await res.text());
+                    } catch (err) {
+                      console.error("Override error:", err);
+                    }
                   }}
-                  onFlag={(id, scoreType, reason, suggested) => {
-                    // TODO: persist flag when Supabase is connected
-                    console.log("Flag:", {
-                      id,
-                      scoreType,
-                      reason,
-                      suggested,
-                    });
+                  onFlag={async (id, scoreType, reason, suggested) => {
+                    try {
+                      const res = await fetch("/api/scores", {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ articleId: id, action: "flag", scoreType, reason, suggestedScore: suggested }),
+                      });
+                      if (!res.ok) console.error("Flag failed:", await res.text());
+                    } catch (err) {
+                      console.error("Flag error:", err);
+                    }
                   }}
                 />
               </div>

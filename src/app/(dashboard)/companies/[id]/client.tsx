@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft, Globe, Star, Edit, ExternalLink, Building2,
+  ArrowLeft, Globe, Star, ExternalLink, Building2,
 } from "lucide-react";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { RelevanceBadge } from "@/components/shared/relevance-badge";
@@ -23,6 +23,46 @@ interface Props {
 
 export function CompanyProfileClient({ company, companyNews, companyDeals, companyOpps }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>("Overview");
+  const [notes, setNotes] = useState(company?.notes ?? "");
+  const [saving, setSaving] = useState(false);
+  const [watchlisted, setWatchlisted] = useState(company?.watchlisted ?? false);
+
+  async function saveNotes() {
+    if (!company) return;
+    setSaving(true);
+    try {
+      const res = await fetch("/api/companies", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ companyId: company.id, notes }),
+      });
+      if (!res.ok) console.error("Save notes failed:", await res.text());
+    } catch (err) {
+      console.error("Save notes error:", err);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function toggleWatch() {
+    if (!company) return;
+    const next = !watchlisted;
+    setWatchlisted(next);
+    try {
+      const res = await fetch("/api/companies", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ companyId: company.id, watchlisted: next }),
+      });
+      if (!res.ok) {
+        setWatchlisted(!next); // revert on failure
+        console.error("Toggle watch failed:", await res.text());
+      }
+    } catch (err) {
+      setWatchlisted(!next);
+      console.error("Toggle watch error:", err);
+    }
+  }
 
   if (!company) {
     return (
@@ -64,12 +104,12 @@ export function CompanyProfileClient({ company, companyNews, companyDeals, compa
           </div>
         </div>
         <div className="flex gap-2">
-          <button className="flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium hover:bg-background-subtle">
-            <Star className={cn("h-4 w-4", company.watchlisted && "fill-accent text-accent")} />
-            {company.watchlisted ? "Watching" : "Watch"}
-          </button>
-          <button className="flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium hover:bg-background-subtle">
-            <Edit className="h-4 w-4" /> Edit
+          <button
+            onClick={toggleWatch}
+            className="flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium hover:bg-background-subtle"
+          >
+            <Star className={cn("h-4 w-4", watchlisted && "fill-accent text-accent")} />
+            {watchlisted ? "Watching" : "Watch"}
           </button>
         </div>
       </div>
@@ -213,11 +253,17 @@ export function CompanyProfileClient({ company, companyNews, companyDeals, compa
       {activeTab === "Notes" && (
         <div className="space-y-4">
           <textarea
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
             placeholder="Add private notes about this company..."
             className="w-full min-h-[200px] rounded-lg border border-border bg-background-subtle p-4 text-sm placeholder:text-foreground-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary resize-y"
           />
-          <button className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 transition-colors">
-            Save Notes
+          <button
+            onClick={saveNotes}
+            disabled={saving}
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 transition-colors disabled:opacity-50"
+          >
+            {saving ? "Saving…" : "Save Notes"}
           </button>
         </div>
       )}

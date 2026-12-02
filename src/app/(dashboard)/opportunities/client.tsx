@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { FilterBar } from "@/components/shared/filter-bar";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { RelevanceBadge } from "@/components/shared/relevance-badge";
-import type { Opportunity, Company } from "@/data/sample-data";
+import type { Opportunity, Company } from "@/lib/supabase/queries";
 import { formatDate } from "@/lib/utils";
 
 const statusOptions = ["All Statuses", "new", "under_review", "qualified", "dismissed"]
