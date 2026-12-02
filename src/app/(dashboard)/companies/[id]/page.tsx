@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { CompanyProfileClient } from "./client";
 import {
   fetchCompanyById,
@@ -10,6 +11,7 @@ import {
 export const instant = false;
 
 export default async function CompanyProfilePage({ params }: { params: Promise<{ id: string }> }) {
+  await connection();
   const { id } = await params;
 
   const [company, news, deals, opportunities] = await Promise.all([

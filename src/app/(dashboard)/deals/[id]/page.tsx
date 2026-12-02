@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { DealDetailClient } from "./client";
 import {
   fetchDealById,
@@ -9,6 +10,7 @@ import {
 export const instant = false;
 
 export default async function DealDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await connection();
   const { id } = await params;
   const deal = await fetchDealById(id);
 

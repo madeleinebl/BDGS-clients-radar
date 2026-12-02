@@ -33,33 +33,33 @@ export function formatCurrency(amountInMillions: number, currency: string = "EUR
 }
 
 export function getRelevanceColor(score: number): string {
-  if (score >= 75) return "text-green-700 bg-green-50 border-green-200";
-  if (score >= 50) return "text-amber-700 bg-amber-50 border-amber-200";
-  return "text-gray-600 bg-gray-50 border-gray-200";
+  if (score >= 75) return "text-success bg-success/10 border-success/20";
+  if (score >= 50) return "text-warning bg-warning/10 border-warning/20";
+  return "text-foreground-muted bg-background-muted border-border";
 }
 
 export function getStatusColor(status: string): string {
   const colors: Record<string, string> = {
-    closed: "text-green-700 bg-green-50",
-    active: "text-green-700 bg-green-50",
-    announced: "text-blue-700 bg-blue-50",
-    in_progress: "text-amber-700 bg-amber-50",
-    rumoured: "text-gray-600 bg-gray-100",
-    cancelled: "text-red-700 bg-red-50",
-    new: "text-blue-700 bg-blue-50",
-    under_review: "text-amber-700 bg-amber-50",
-    qualified: "text-green-700 bg-green-50",
-    dismissed: "text-gray-500 bg-gray-100",
-    high: "text-red-700 bg-red-50",
-    medium: "text-amber-700 bg-amber-50",
-    low: "text-gray-600 bg-gray-100",
+    closed: "text-success bg-success/10",
+    active: "text-success bg-success/10",
+    announced: "text-info bg-info/10",
+    in_progress: "text-warning bg-warning/10",
+    rumoured: "text-foreground-muted bg-background-muted",
+    cancelled: "text-danger bg-danger/10",
+    new: "text-info bg-info/10",
+    under_review: "text-warning bg-warning/10",
+    qualified: "text-success bg-success/10",
+    dismissed: "text-foreground-muted bg-background-muted",
+    high: "text-danger bg-danger/10",
+    medium: "text-warning bg-warning/10",
+    low: "text-foreground-muted bg-background-muted",
   };
-  return colors[status] || "text-gray-600 bg-gray-100";
+  return colors[status] || "text-foreground-muted bg-background-muted";
 }
 
 export function getPriorityLabel(score: number): { label: string; color: string } {
-  if (score >= 80) return { label: "HIGH", color: "text-red-700 bg-red-50" };
-  if (score >= 60) return { label: "MEDIUM", color: "text-amber-700 bg-amber-50" };
-  if (score >= 40) return { label: "LOW", color: "text-blue-700 bg-blue-50" };
-  return { label: "INFO", color: "text-gray-600 bg-gray-100" };
+  if (score >= 80) return { label: "HIGH", color: "text-danger bg-danger/10" };
+  if (score >= 60) return { label: "MEDIUM", color: "text-warning bg-warning/10" };
+  if (score >= 40) return { label: "LOW", color: "text-info bg-info/10" };
+  return { label: "INFO", color: "text-foreground-muted bg-background-muted" };
 }

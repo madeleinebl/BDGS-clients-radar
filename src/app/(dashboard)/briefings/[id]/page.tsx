@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { BriefingDetailClient } from "./client";
 import {
   fetchBriefingById,
@@ -9,6 +10,7 @@ import type { NewsArticle } from "@/lib/supabase/queries";
 export const instant = false;
 
 export default async function BriefingDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await connection();
   const { id } = await params;
   const briefing = await fetchBriefingById(id);
 

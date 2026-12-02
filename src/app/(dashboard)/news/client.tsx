@@ -58,7 +58,7 @@ export function NewsFeedClient({ newsArticles, companies }: { newsArticles: News
       const scoring = scoreArticle(input);
       return { ...article, scoring };
     });
-  }, []);
+  }, [newsArticles]);
 
   const filtered = scoredArticles
     .filter((n) => {

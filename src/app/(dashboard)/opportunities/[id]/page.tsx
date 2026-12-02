@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { OpportunityDetailClient } from "./client";
 import {
   fetchOpportunityById,
@@ -9,6 +10,7 @@ import {
 export const instant = false;
 
 export default async function OpportunityDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await connection();
   const { id } = await params;
   const opp = await fetchOpportunityById(id);
 
