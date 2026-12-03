@@ -91,34 +91,58 @@ export async function POST() {
       dealIdMap.set(fingerprint, d.id as string);
     }
 
-    // 5. Run the opportunity detection pipeline
+    // 5. Fetch valid company IDs to filter out deals with missing FK references
+    const { data: companyRows } = await (supabase.from("companies") as any).select("id");
+    const validCompanyIds = new Set(
+      ((companyRows ?? []) as { id: string }[]).map((c) => c.id),
+    );
+
+    // Filter out deals whose company_id doesn't exist in companies table
+    const validDeals = detectedDeals.filter((d) => validCompanyIds.has(d.companyId));
+    const fkSkipped = detectedDeals.length - validDeals.length;
+
+    // 6. Run the opportunity detection pipeline
     const { opportunities, skippedReasons } = detectOpportunities(
-      detectedDeals,
+      validDeals,
       articleContextMap,
       dealIdMap,
     );
+
+    // Sanitise: ensure source_article_id is null (not empty string) for UUID column
+    for (const opp of opportunities) {
+      if (!opp.source_article_id) {
+        opp.source_article_id = null;
+      }
+    }
 
     if (opportunities.length === 0) {
       return NextResponse.json({
         message: "No opportunities generated",
         dealsProcessed: detectedDeals.length,
+        validDeals: validDeals.length,
+        fkSkipped,
         skipped: skippedReasons.length,
         skippedReasons: skippedReasons.slice(0, 10),
+        articleMapSize: articleContextMap.size,
+        dealIdMapSize: dealIdMap.size,
+        sampleDealTypes: [...new Set(validDeals.map((d) => d.dealType))],
       });
     }
 
-    // 6. Insert into database with deduplication
+    // 7. Insert into database with deduplication
     const result = await insertDetectedOpportunities(supabase, opportunities);
 
     return NextResponse.json({
       message: "Backfill complete",
       dealsProcessed: detectedDeals.length,
+      validDeals: validDeals.length,
+      fkSkipped,
       opportunitiesGenerated: opportunities.length,
       inserted: result.inserted,
       updated: result.updated,
       skippedDuplicates: result.skipped,
       skippedLowConfidence: skippedReasons.length,
-      details: result.details.slice(0, 20),
+      details: result.details.slice(0, 30),
     });
   } catch (err) {
     console.error("[Backfill] Error:", err);

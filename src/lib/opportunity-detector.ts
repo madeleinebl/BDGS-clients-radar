@@ -50,7 +50,7 @@ export interface ArticleContext {
 export interface OpportunityInsertRow {
   headline: string;
   company_id: string;
-  source_article_id: string;
+  source_article_id: string | null;
   signal_type: string;
   confidence: "high" | "medium" | "low";
   status: "new";
@@ -226,7 +226,7 @@ export function createOpportunityFromDeal(
   return {
     headline,
     company_id: deal.companyId,
-    source_article_id: article?.id ?? "",
+    source_article_id: article?.id || null,
     signal_type: deal.dealType,
     confidence: deal.confidence,
     status: "new",
