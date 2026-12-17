@@ -8,6 +8,20 @@
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
+export interface CompanyContact {
+  id: string;
+  companyId: string;
+  fullName: string;
+  role: string;
+  education: string | null;
+  hobbies: string | null;
+  linkedinUrl: string | null;
+  email: string | null;
+  phone: string | null;
+  notes: string | null;
+  source: string | null;
+}
+
 export interface Company {
   id: string;
   name: string;
@@ -24,6 +38,7 @@ export interface Company {
   monitoringStatus: "active" | "paused" | "archived";
   priority: "high" | "medium" | "low";
   notes?: string | null;
+  contacts?: CompanyContact[];
 }
 
 export interface NewsArticle {

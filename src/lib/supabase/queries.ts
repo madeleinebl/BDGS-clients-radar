@@ -44,6 +44,7 @@ const sampleGetBriefingById = (id: string) => sampleBriefings.find((b) => b.id =
 const sampleGetNewsArticleById = (id: string) => sampleNews.find((n) => n.id === id);
 import type {
   Company,
+  CompanyContact,
   NewsArticle,
   Deal,
   Opportunity,
@@ -52,7 +53,7 @@ import type {
 } from "@/data/sample-data";
 
 // Re-export types for convenience
-export type { Company, NewsArticle, Deal, Opportunity, Briefing, WatchlistItem };
+export type { Company, CompanyContact, NewsArticle, Deal, Opportunity, Briefing, WatchlistItem };
 
 // ─── Helper: snake_case DB row → camelCase app type ────────────────────────────
 
@@ -510,4 +511,53 @@ export async function fetchWatchlistItems(): Promise<WatchlistItem[]> {
   }
 
   return (data ?? []).map((r) => mapWatchlistItem(r as Record<string, unknown>));
+}
+
+// ─── Company Contacts ─────────────────────────────────────────────────────────
+
+function mapContact(row: Record<string, unknown>): CompanyContact {
+  return {
+    id: row.id as string,
+    companyId: row.company_id as string,
+    fullName: row.full_name as string,
+    role: row.role as string,
+    education: (row.education as string) ?? null,
+    hobbies: (row.hobbies as string) ?? null,
+    linkedinUrl: (row.linkedin_url as string) ?? null,
+    email: (row.email as string) ?? null,
+    phone: (row.phone as string) ?? null,
+    notes: (row.notes as string) ?? null,
+    source: (row.source as string) ?? null,
+  };
+}
+
+export async function fetchContactsByCompanyId(companyId: string): Promise<CompanyContact[]> {
+  if (!isSupabaseReady()) return [];
+
+  const { data, error } = await (getDb().from("company_contacts") as any)
+    .select("*")
+    .eq("company_id", companyId)
+    .order("role");
+
+  if (error) {
+    console.error("[Radar] fetchContactsByCompanyId error:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map((r: Record<string, unknown>) => mapContact(r));
+}
+
+export async function fetchAllContacts(): Promise<CompanyContact[]> {
+  if (!isSupabaseReady()) return [];
+
+  const { data, error } = await (getDb().from("company_contacts") as any)
+    .select("*")
+    .order("full_name");
+
+  if (error) {
+    console.error("[Radar] fetchAllContacts error:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map((r: Record<string, unknown>) => mapContact(r));
 }
