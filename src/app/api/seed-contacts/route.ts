@@ -12,7 +12,7 @@
  * This endpoint should be called once after deployment, then can be removed.
  */
 
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 import { createServerClient } from "@/lib/supabase/server";
 
 interface ContactSeed {
@@ -475,6 +475,7 @@ const CONTACTS: ContactSeed[] = [
 ];
 
 export async function GET() {
+  await connection();
   try {
     const supabase = createServerClient();
 
